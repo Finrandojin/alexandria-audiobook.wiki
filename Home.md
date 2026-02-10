@@ -1,1 +1,53 @@
-Welcome to the alexandria-audiobook wiki!
+# Alexandria Audiobook Generator
+
+Transform any book or novel into a fully-voiced audiobook using AI-powered script annotation and text-to-speech.
+
+## Quick Navigation
+
+- [[Voice Types]] — Custom, Clone, LoRA, Voice Design — when to use each
+- [[Training Guide]] — Create custom voice identities with LoRA fine-tuning
+- [[Batch Generation]] — How batching works, performance tuning, benchmarks
+- [[Script Generation]] — LLM annotation pipeline, prompts, review pass
+- [[Editor & Export]] — Chunk editing, render modes, Audacity export
+- [[API Reference]] — REST endpoints with curl, Python, and JavaScript examples
+- [[Troubleshooting]] — Common issues and solutions
+
+## Overview
+
+Alexandria uses a multi-stage pipeline:
+
+1. **Upload** a book (.txt or .md)
+2. **LLM annotates** the text into a structured script with speakers, dialogue, and TTS directions
+3. **Configure voices** for each character (5 voice type options)
+4. **Generate audio** using Qwen3-TTS (batched for speed)
+5. **Edit and refine** individual lines in the web editor
+6. **Export** as a single MP3 audiobook or per-speaker Audacity tracks
+
+### Voice System
+
+Alexandria supports 5 voice types, each suited to different needs:
+
+| Type | Model | Best For | Batched? |
+|------|-------|----------|----------|
+| **Custom** | CustomVoice | Main characters (9 built-in voices with instruct control) | Yes |
+| **Clone** | Base | Characters needing a specific voice (from reference audio) | Yes |
+| **LoRA** | Base + adapter | Recurring characters needing a unique, persistent voice | Yes |
+| **Voice Design** | VoiceDesign | Minor/throwaway characters (voice from text description) | No (sequential) |
+| **Saved Design** | Base (clone) | Reusable designed voices assigned as clone references | Yes |
+
+See [[Voice Types]] for detailed guidance on choosing and configuring each type.
+
+### Requirements
+
+- [Pinokio](https://pinokio.computer/)
+- An LLM server: [LM Studio](https://lmstudio.ai/), [Ollama](https://ollama.ai/), [OpenAI API](https://platform.openai.com/), or any OpenAI-compatible API
+- GPU with 16+ GB VRAM recommended (NVIDIA or AMD)
+
+No external TTS server required — Alexandria includes a built-in Qwen3-TTS engine. Model weights download automatically on first use (~3.5 GB).
+
+### Installation
+
+1. Install [Pinokio](https://pinokio.computer/)
+2. Click **Download** and paste: `https://github.com/Finrandojin/alexandria-audiobook`
+3. Click **Install** to set up dependencies
+4. Click **Start** to launch the web interface
