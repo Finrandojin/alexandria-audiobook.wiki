@@ -176,6 +176,18 @@ The single most important factor for expressive LoRA voices is **emotional varie
 
 Training with only neutral samples produces voices that sound flat and resist emotional instruct directions.
 
+### Sample Duration Mix
+Training on only short single-sentence clips (4-8s) causes tonal shifts at sentence boundaries during inference — the adapter never learns how to transition between sentences. Include a range of durations:
+
+| Duration | Content | Purpose | Count |
+|----------|---------|---------|-------|
+| **1-3s** | Short exclamations ("Oh!", "Right.", "No!") | EOS behavior on short inputs | 3-5 |
+| **4-8s** | Single sentences, varied emotions | Core voice identity and emotional range | Bulk of dataset |
+| **15-20s** | 2-3 sentence passages | Sentence transitions, pacing, tonal flow | 5-8 |
+| **20-30s** | 4-5 sentence sustained narration | Long-form delivery, paragraph flow | 2-3 |
+
+The multi-sentence samples are critical. Without them, the model only knows "start cold, say one thing, stop" and has no learned behavior for how the voice handles commas, periods, and tonal shifts mid-passage.
+
 ### Dataset Size
 - **Minimum:** 6 samples with varied emotions
 - **Good:** 15-20 samples covering a range of emotions and speaking styles
