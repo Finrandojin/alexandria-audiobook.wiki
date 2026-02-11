@@ -5,6 +5,7 @@ Transform any book or novel into a fully-voiced audiobook using AI-powered scrip
 ## Quick Navigation
 
 - [[Voice Types]] — Custom, Clone, LoRA, Voice Design — when to use each
+- [[Voice Reference]] — Vocal direction lexicon and VoiceDesign prompt engineering findings
 - [[Training Guide]] — Create custom voice identities with LoRA fine-tuning
 - [[Batch Generation]] — How batching works, performance tuning, benchmarks
 - [[Script Generation]] — LLM annotation pipeline, prompts, review pass
