@@ -51,7 +51,7 @@ Generate training samples directly from a text description. Best for creating vo
 | Bitter, restrained anger | They sent us in without support. Command knew exactly what they were doing. |
 | Gentle, reassuring | Easy now, son. You did good out there. We're going to get you home. |
 
-The first sample is saved as `ref.wav` and used as the reference audio for speaker embedding during training. Choose a clear, representative line for it.
+When saving the dataset, use the **Reference Sample** dropdown to select which sample becomes `ref.wav` for speaker embedding during training. Choose a clear, representative line.
 
 **Tips for synthetic datasets:**
 - 6-25 samples is a good range
