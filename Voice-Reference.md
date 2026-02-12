@@ -156,6 +156,31 @@ Instructions for the recording process.
 | **Narrative** | The Trusted Advisor, The Sage/Professor, The Villain/Antagonist, The Sidekick, The Reluctant Hero |
 | **Technical/Industry** | "Announcery" (classic radio), "Voice of God" (deep/booming/omniscient), "Corporate/Industrial" (polished/professional), "Sotto Voce" (stage whisper), "Walla" (background crowd noise) |
 
+## VII. Vocal Classifications
+
+Standard register terminology used in the "Lead with register" rule (#1 in Working Rules below). These classifications define the pitch range and tonal character of a voice.
+
+### Standard Vocal Classifications
+
+| Voice Type | Gender | Range (Approx.) | Description |
+|-----------|--------|-----------------|-------------|
+| **Soprano** | Female | C4 -- C6 | The highest female voice, known for a bright and soaring quality. |
+| **Mezzo-Soprano** | Female | A3 -- A5 | The middle-range female voice, with a darker and richer tone than a soprano. |
+| **Contralto** | Female | F3 -- F5 | The lowest female voice. Very rare, with a deep, powerful resonance. |
+| **Countertenor** | Male | E3 -- E5 | The highest male voice, often singing in a range similar to a contralto or mezzo-soprano using falsetto. |
+| **Tenor** | Male | C3 -- C5 | The highest "natural" male voice type, frequently assigned heroic or lead roles in opera. |
+| **Baritone** | Male | A2 -- A4 | The most common male voice type, sitting between tenor and bass with a warm, versatile tone. |
+| **Bass** | Male | E2 -- E4 | The lowest male voice, providing a deep, heavy foundation for vocal ensembles. |
+
+### Specialized & Additional Classifications
+
+| Voice Type | Description |
+|-----------|-------------|
+| **Alto** | In choral music, "alto" refers to the lower female part (SATB), usually sung by mezzo-sopranos or contraltos. |
+| **Bass-Baritone** | A male voice that combines the low resonance of a bass with the higher range of a baritone. |
+| **Treble** | The high, unchanged voices of children (both boys and girls). |
+| **Sopranista** | A rare male singer who can sing in the soprano range without using falsetto. |
+
 ---
 
 # Part 2: Qwen3-TTS VoiceDesign Experimental Findings
