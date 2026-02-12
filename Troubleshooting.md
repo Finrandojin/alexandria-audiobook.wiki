@@ -82,7 +82,7 @@ ffmpeg -encoders 2>/dev/null | grep mp3
 ### Audio quality issues
 - Use 5-15 second clean reference audio for cloning
 - Try different seeds for custom voices (or set empty for random)
-- Check instruct directions — overly complex instructs can degrade quality
+- Check instruct directions — contradictory or physically-described instructs can degrade quality
 - For LoRA voices, ensure training data had emotional variety
 
 ### Mojibake characters

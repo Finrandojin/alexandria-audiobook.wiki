@@ -25,14 +25,34 @@ The generated script is a JSON array:
 
 - **speaker** — Character name (uppercase) or `NARRATOR`
 - **text** — The spoken dialogue or narration
-- **instruct** — 2-3 sentence TTS voice direction. Describes tone, delivery style, and specific vocal qualities.
+- **instruct** — 1-2 sentence TTS voice direction (~8-15 words). Describes emotional tone, delivery style, and vocal quality.
 
 ### Instruct Writing
 
-The `instruct` field is sent directly to the TTS engine as voice direction. Good instructs:
-- Set the emotional tone first ("Devastated by grief")
-- Describe delivery ("Sniffing between words and pausing to collect herself")
-- Give specific references ("End with a wracking sob")
+The `instruct` field is sent directly to the TTS engine as voice direction. Layer up to three vocal dimensions:
+
+1. **Emotional tone** (what they feel) — furious, fearful, triumphant, hollow, desperate, amused
+2. **Delivery** (how they say it) — whispered, low drawl, clipped and curt, measured, rising intensity
+3. **Vocal quality** (what the voice does) — voice cracking, gravelly, tight, raw, breathy, strained
+
+Not every line needs all three. Low-stakes lines can be simple ("Casual, offhand remark."). Save rich layered instructs for emotional peaks.
+
+**Good instructs:**
+- `"Cold fury, barely contained, voice tight."`
+- `"Bright eager excitement, words tumbling out."`
+- `"Menacing confidence, low smug drawl with a dark chuckle."`
+- `"Devastated, voice cracking, struggling to hold composure."`
+- `"Sharp whispered warning, urgent and hushed."`
+
+**Narrator instructs:** Default to `"Neutral, even narration."` At scene-level tone shifts, a single tonal modifier is allowed: `"Tense, clipped narration."`, `"Quiet, somber narration."`, `"Wry, light narration."` Hold the same tone across consecutive narrator entries within a scene.
+
+**Avoid:**
+- Physical actions ("trembling", "leaning forward") — describe the voice, not the body
+- Synonym stacking ("sneering contempt, dripping with disdain") — both mean the same thing
+- Weak qualifiers ("slightly", "a bit") — they dilute the direction
+- Bare speed words ("fast", "slow") — convey pacing through energy instead ("urgent intensity", "heavy, weighted delivery")
+
+**Voice descriptors that work:** voice cracking, hollow, seething, flat, low, cold, numb, drained, gravelly, tight, raw, breathy, hushed, booming, clipped, strained
 
 ### Non-verbal Sounds
 
@@ -77,7 +97,7 @@ After generation, click **Review Script** for a second LLM pass that fixes commo
 2. **Misattributed narration** — Splits narration mixed into character entries as NARRATOR
 3. **Dialogue in narrator entries** — Extracts character dialogue embedded in narration
 4. **Over-split narrator entries** — Merges short consecutive narrator entries covering the same scene
-5. **Invalid instructs** — Corrects physical actions (not voice-appropriate) to proper voice directions
+5. **Invalid instructs** — Corrects physical actions to vocal equivalents; preserves valid rich instructs
 
 Review prompts are customizable in `review_prompts.txt`.
 
