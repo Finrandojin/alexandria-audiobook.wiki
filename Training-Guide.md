@@ -6,8 +6,8 @@ Train LoRA adapters on the Qwen3-TTS Base model to create custom voice identitie
 
 | Dataset Size | Epochs | Learning Rate | LoRA r | LoRA Alpha | Grad Accum | Target Loss |
 |-------------|--------|---------------|--------|------------|------------|-------------|
-| ~30 samples | 10-15 | 5e-6 | 64 | 128 | 4 | 4.1-4.2 |
-| ~60 samples | 5-8 | 3e-6 | 64 | 128 | 4 | 4.1-4.2 |
+| ~30 samples | 10-15 | 5e-6 | 32 | 128 | 4 | 4.1-4.2 |
+| ~60 samples | 5-10 | 1e-6 | 32 | 128 | 4 | 4.1-4.2 |
 | ~120 samples | 3 | 2e-6 | 64 | 128 | 4 | 4.1-4.2 |
 
 **Target loss: 4.1-4.2** — this is the sweet spot for voice identity + instruct following + clean audio. Loss 4.1 is the floor; below this, garbling becomes increasingly likely. Note that identical settings can produce slightly different losses between runs, so aim for 4.15-4.2 for a reliable margin.
@@ -124,8 +124,8 @@ The dataset generator form (name, description, sample rows) is saved to localSto
 |-----------|---------|-------------|--------|
 | **Epochs** | 50 | See Quick Reference | Full passes over the dataset. More epochs = stronger voice lock but risk of overfitting |
 | **Learning Rate** | 5e-6 | See Quick Reference | Higher trains faster but risks instability. Lower is safer for longer training |
-| **LoRA Rank** | 32 | 64 | Adapter capacity. Higher = stronger voice identity |
-| **LoRA Alpha** | 64 | 128 | Scaling factor. Effective strength = alpha / rank. 128/64 = 2x is the tested default |
+| **LoRA Rank** | 32 | 32 (≤60 samples), 64 (120+) | Adapter capacity. Higher = more trainable parameters (see below) |
+| **LoRA Alpha** | 64 | 128 | Scaling factor. Effective strength = alpha / rank. 128/32 = 4x or 128/64 = 2x |
 | **Batch Size** | 1 | 1 | Samples per step. 1 is typical for 24GB cards |
 | **Gradient Accumulation** | 8 | 4 | Simulates larger batches without more VRAM |
 | **Max Audio Length** | 30s | 30s | Clips longer than this are skipped |
@@ -136,10 +136,23 @@ The dataset generator form (name, description, sample rows) is saved to localSto
 |---------|--------|
 | **Epochs** | Number of full passes through the dataset. More = tighter fit. |
 | **Learning Rate** | How much weights adjust per step. Higher = faster learning but riskier. |
-| **LoRA Rank (r)** | Capacity of the adapter (number of trainable dimensions). 64 is a good default. |
+| **LoRA Rank (r)** | Capacity of the adapter (number of trainable dimensions). See Rank Selection below. |
 | **LoRA Alpha** | Scaling factor. Alpha/r ratio controls effective adapter weight. 128/64 = 2x is the tested default. |
 | **Grad Accumulation** | Simulates larger batch sizes. 4 is stable for most cases. |
 | **Batch Size** | Samples per step. Keep at 1 (VRAM limited). |
+
+### Rank Selection
+
+LoRA rank (`r`) controls how many trainable dimensions each adapter layer has. Higher rank means more capacity to deviate from the base model — but also more parameters to overfit.
+
+| Rank | Adapter Size | Best For | Notes |
+|------|-------------|----------|-------|
+| **r=32** | ~56 MB | ≤60 samples | Better voice quality in practice. The adapter learns voice identity without overfitting to training noise. |
+| **r=64** | ~111 MB | 120+ samples | Only worthwhile with large datasets that can fill the extra capacity. On small datasets, tends to produce marginal results. |
+
+In testing, all the best-performing adapters on ~60-sample datasets used `r=32`, while `r=64` on the same data produced larger files with worse voice quality. The extra capacity lets the adapter memorize training artifacts rather than generalizing the voice identity.
+
+**Rule of thumb:** Use `r=32` unless your dataset has 100+ samples. If you're getting good loss numbers but the voice sounds off, try reducing rank before adjusting other parameters.
 
 ## Overfitting Guide
 
