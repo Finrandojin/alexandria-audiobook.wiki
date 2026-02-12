@@ -115,6 +115,18 @@ Windows can lock JSON files during parallel read/write. Alexandria uses atomic w
 - Reduce parallel workers
 - Ensure no external programs (editors, file explorers) have project files open
 
+## Verifying Your Installation
+
+Run the automated test suite to confirm everything is working:
+
+```bash
+cd app
+python test_api.py          # Quick — tests all endpoints without TTS/LLM
+python test_api.py --full   # Full — also tests generation (needs TTS + LLM running)
+```
+
+Quick mode validates server connectivity, config persistence, file upload, scripts CRUD, voice configuration, chunk editing, status polling, and error handling — all without loading models. If quick tests pass but generation fails, the issue is likely with TTS model loading or LLM connectivity rather than the app itself.
+
 ## Logs
 
 Check Pinokio logs for detailed error information:

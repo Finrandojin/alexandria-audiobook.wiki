@@ -53,3 +53,16 @@ No external TTS server required — Alexandria includes a built-in Qwen3-TTS eng
 2. Click **Download** and paste: `https://github.com/Finrandojin/alexandria-audiobook`
 3. Click **Install** to set up dependencies
 4. Click **Start** to launch the web interface
+
+### API Test Suite
+
+Alexandria includes an automated test script that verifies all major API endpoints:
+
+```bash
+cd app
+python test_api.py              # Quick tests (~37) — no TTS/LLM needed
+python test_api.py --full       # Full tests (~49) — requires running TTS + LLM
+python test_api.py --url URL    # Custom server URL (default: http://127.0.0.1:4200)
+```
+
+Quick mode tests config round-trips, upload, scripts CRUD, voice config, chunks, status polling, voice design listing, LoRA models/datasets listing, dataset builder CRUD, and error handling — all without loading TTS models. Full mode adds script generation, audio generation, batch rendering, voice design preview, and LoRA testing. Useful for verifying the installation works or checking nothing broke after code changes.
