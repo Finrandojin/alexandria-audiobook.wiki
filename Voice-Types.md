@@ -66,7 +66,7 @@ Clone any voice from a 5-15 second reference audio sample. The TTS reproduces th
 LoRA (Low-Rank Adaptation) fine-tunes the Base model on a small dataset of voice samples. The result is a voice identity that's more consistent than cloning and responds to instruct directions for emotion and delivery.
 
 **Configuration:**
-- **Adapter** — Select a trained adapter from the Training tab
+- **Adapter** — Select a trained adapter from the Training tab (includes built-in presets)
 - **Character Style** — Same as Custom voice — persistent traits appended to every instruct
 
 **How it works:**

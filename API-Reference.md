@@ -25,17 +25,8 @@ curl -X POST http://127.0.0.1:4200/api/config \
       "compile_codec": true,
       "sub_batch_enabled": true,
       "sub_batch_min_size": 4,
-      "sub_batch_ratio": 5
-    },
-    "generation": {
-      "chunk_size": 3000,
-      "max_tokens": 4096,
-      "temperature": 0.6,
-      "top_p": 0.8,
-      "top_k": 20,
-      "min_p": 0,
-      "presence_penalty": 0.0,
-      "banned_tokens": []
+      "sub_batch_ratio": 5,
+      "sub_batch_max_chars": 3000
     }
   }'
 ```
@@ -214,6 +205,54 @@ curl -X POST http://127.0.0.1:4200/api/lora/test \
 
 # Delete an adapter
 curl -X DELETE http://127.0.0.1:4200/api/lora/models/<adapter_id>
+```
+
+## Dataset Builder
+
+```bash
+# List all dataset builder projects
+curl http://127.0.0.1:4200/api/dataset_builder/list
+
+# Create a new project
+curl -X POST http://127.0.0.1:4200/api/dataset_builder/create \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my_voice_dataset"}'
+
+# Update project metadata (description and global seed)
+curl -X POST http://127.0.0.1:4200/api/dataset_builder/update_meta \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my_voice_dataset", "description": "A warm male narrator", "global_seed": "42"}'
+
+# Update sample rows
+curl -X POST http://127.0.0.1:4200/api/dataset_builder/update_rows \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my_voice_dataset", "rows": [{"text": "Hello world.", "emotion": "cheerful"}]}'
+
+# Generate a single sample preview
+curl -X POST http://127.0.0.1:4200/api/dataset_builder/generate_sample \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my_voice_dataset", "description": "A warm male voice", "sample_index": 0, "samples": [{"text": "Hello.", "emotion": "cheerful"}]}'
+
+# Batch generate all samples
+curl -X POST http://127.0.0.1:4200/api/dataset_builder/generate_batch \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my_voice_dataset", "description": "A warm male voice", "samples": [{"text": "Hello.", "emotion": "cheerful"}]}'
+
+# Check batch generation status
+curl http://127.0.0.1:4200/api/dataset_builder/status/my_voice_dataset
+
+# Cancel a running batch generation
+curl -X POST http://127.0.0.1:4200/api/dataset_builder/cancel \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my_voice_dataset"}'
+
+# Save project as a training dataset
+curl -X POST http://127.0.0.1:4200/api/dataset_builder/save \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my_voice_dataset", "ref_sample_index": 0}'
+
+# Delete a project
+curl -X DELETE http://127.0.0.1:4200/api/dataset_builder/my_voice_dataset
 ```
 
 ## Audio Download

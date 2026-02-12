@@ -7,6 +7,7 @@ Transform any book or novel into a fully-voiced audiobook using AI-powered scrip
 - [[Voice Types]] — Custom, Clone, LoRA, Voice Design — when to use each
 - [[Voice Reference]] — Vocal direction lexicon and VoiceDesign prompt engineering findings
 - [[Training Guide]] — Create custom voice identities with LoRA fine-tuning
+- [[Dataset Builder]] — Build training datasets interactively with per-sample preview
 - [[Batch Generation]] — How batching works, performance tuning, benchmarks
 - [[Script Generation]] — LLM annotation pipeline, prompts, review pass
 - [[Editor & Export]] — Chunk editing, render modes, Audacity export
@@ -19,7 +20,7 @@ Alexandria uses a multi-stage pipeline:
 
 1. **Upload** a book (.txt or .md)
 2. **LLM annotates** the text into a structured script with speakers, dialogue, and TTS directions
-3. **Configure voices** for each character (5 voice type options)
+3. **Configure voices** for each character (5 voice type options + built-in LoRA presets)
 4. **Generate audio** using Qwen3-TTS (batched for speed)
 5. **Edit and refine** individual lines in the web editor
 6. **Export** as a single MP3 audiobook or per-speaker Audacity tracks

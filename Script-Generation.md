@@ -122,4 +122,4 @@ Non-thinking models work best for script generation:
 Scripts can be saved and loaded from the Editor tab:
 - **Save** preserves the annotated script, voice configuration, and all chunk data
 - **Load** restores everything, allowing you to resume editing or regenerate specific chunks
-- Scripts are stored in the `saved_scripts/` directory
+- Scripts are stored in the `scripts/` directory

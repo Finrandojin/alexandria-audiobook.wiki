@@ -21,7 +21,9 @@ Train LoRA adapters on the Qwen3-TTS Base model to create custom voice identitie
 
 ## Overview
 
-The training pipeline:
+Several built-in LoRA presets are included out of the box and appear alongside your trained adapters — no training required to start using LoRA voices.
+
+The training pipeline for custom voices:
 1. **Create a dataset** — Voice samples (WAV) with transcripts
 2. **Configure training** — Set hyperparameters
 3. **Train** — Runs as a subprocess (GPU exclusive, main app unloads models)
@@ -89,6 +91,18 @@ dataset.zip
 - Use the same `ref_audio` for all samples (strongly recommended by Qwen3-TTS docs)
 - This provides the speaker embedding — a consistent reference improves voice stability
 - If no `ref_audio` field is provided, the system falls back to `ref.wav` in the dataset directory, then to the first training sample
+
+### Method 3: Dataset Builder (Interactive)
+
+The **Dataset Builder** tab provides an interactive workflow for creating training datasets with per-sample preview:
+
+1. **Create a project** — Give it a name, voice description, and optional global seed
+2. **Define samples** — Add rows with text and emotion/style for each sample
+3. **Preview audio** — Generate and listen to individual samples, or batch-generate all at once
+4. **Iterate** — Regenerate samples you're not happy with, adjust emotions, add or remove rows
+5. **Save as dataset** — Export the finished project as a training-ready dataset
+
+The Dataset Builder uses the VoiceDesign model (same as Method 1) but gives you fine-grained control over each sample before committing to a dataset. See [[Dataset Builder]] for details.
 
 ### Dataset Structure
 

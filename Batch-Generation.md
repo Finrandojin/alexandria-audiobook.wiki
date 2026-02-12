@@ -60,6 +60,7 @@ Sub-batching splits a batch into smaller groups of similarly-sized texts to redu
 | Sub-batching | Enabled | Toggle sub-batch splitting |
 | Min Sub-batch Size | 4 | Don't split groups smaller than this |
 | Length Ratio | 5 | Max longest/shortest ratio before splitting |
+| Max Chars | 3000 | Max total characters per sub-batch (lower for less VRAM) |
 
 **Example:** With ratio=5, a batch containing texts of 10, 15, 20, 50, 55, 200 characters would split into groups like [10, 15, 20] and [50, 55] and [200], because 200 > 5 * 10.
 
