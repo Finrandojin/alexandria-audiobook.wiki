@@ -204,6 +204,9 @@ The single most important factor for expressive LoRA voices is **emotional varie
 
 Training with only neutral samples produces voices that sound flat and resist emotional instruct directions.
 
+### Reference Audio Instruct
+When generating LoRA training data, avoid giving the reference audio sample the same instruct you'll use during generation (e.g. "Neutral, even narration."). In testing, LoRA voices trained this way tend to rush and increase in loudness on sentences longer than the reference clip — the adapter bakes in the short-clip pacing. Generating the reference sample with **no instruct** (empty instruct field) produces more natural pacing at inference time, leaving the instruct free to control delivery without fighting learned patterns.
+
 ### Sample Duration Mix
 Training on only short single-sentence clips (4-8s) causes tonal shifts at sentence boundaries during inference — the adapter never learns how to transition between sentences. Include a range of durations:
 
@@ -237,7 +240,7 @@ The multi-sentence samples are critical. Without them, the model only knows "sta
 | Clear but no voice identity | Undertrained (loss too high) | Increase epochs or learning rate |
 | Voice sounds robotic or monotone | Training data lacks emotional variety | Regenerate dataset with more emotion+text pairs; try lower LoRA rank (8-16) |
 | Voice doesn't match training samples | Undertrained or low rank | More epochs, increase LoRA rank, ensure consistent ref_audio |
-| Fast/rushed speech | Training data had fast pacing | Use "slow, even narration" in instruct, or retune dataset |
+| Fast/rushed speech | Ref audio instruct baked in short-clip pacing | Regenerate ref sample with empty instruct; see "Reference Audio Instruct" tip |
 | Short texts hang at max_new_tokens | Model never learned short-utterance EOS | Add short vocalizations to training data |
 | Initial audio glitch | Clone prompt alignment artifact | Minor — usually not present in full audiobook generation |
 | ref.wav mismatch | ref_text.txt doesn't match ref.wav content | Ensure ref_text.txt contains the exact transcript of ref.wav |
