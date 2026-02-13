@@ -9,13 +9,12 @@ Sends individual TTS calls in parallel using the configured worker count. Each c
 
 - Per-speaker seeds for reproducible output
 - Works with all voice types
-- Throughput: ~1x real-time
+- Throughput: GPU dependent, ~0.85 on 7900XTX
 
 ### Batch (Fast)
 Sends multiple lines to the TTS engine in a single batched call. Chunks are grouped by voice type and processed with type-specific batching strategies.
 
-- 3-6x real-time throughput (Custom voices with codec compilation)
-- ~5.5 RTF for LoRA voices (11x faster than sequential)
+- 3-6x better throughput compared to single 
 - Sub-batching by text length to minimize padding waste
 - Single batch seed (set in Setup, or empty for random)
 
