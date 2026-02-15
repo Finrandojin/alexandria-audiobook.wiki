@@ -18,6 +18,16 @@ Models like DeepSeek-R1, GLM4-air produce `<think>` blocks that corrupt JSON out
 
 ## TTS Generation
 
+### Model download fails or is very slow
+- TTS models (~3.5 GB each) are downloaded from Hugging Face on first use
+- **China / restricted networks:** If Hugging Face is slow or blocked, set the `HF_ENDPOINT` environment variable before launching:
+  ```
+  HF_ENDPOINT=https://hf-mirror.com
+  ```
+  Or add it to `start.js` in the `shell.run` params: `env: { HF_ENDPOINT: "https://hf-mirror.com" }`
+- **Rate limits:** If you see 429 errors, create a free [Hugging Face account](https://huggingface.co/join) and set `HF_TOKEN` to your access token
+- Downloads resume automatically if interrupted — just restart the app
+
 ### Model fails to load
 - Check Pinokio terminal for specific error messages
 - Ensure sufficient VRAM (16+ GB recommended for bfloat16)
