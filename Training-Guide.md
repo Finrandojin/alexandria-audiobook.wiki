@@ -108,7 +108,7 @@ The Dataset Builder uses the VoiceDesign model (same as Method 1) but gives you 
 
 ```
 lora_datasets/{name}/
-├── metadata.jsonl      # {audio_filepath, text, instruct} per line
+├── metadata.jsonl      # {audio_filepath, text} per line
 ├── ref.wav             # Reference audio for speaker embedding
 ├── ref_text.txt        # Transcript of ref.wav (must match exactly)
 └── sample_000.wav ...  # Training audio files
