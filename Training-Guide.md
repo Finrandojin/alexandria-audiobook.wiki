@@ -265,3 +265,13 @@ Real training runs on Alexandria with results:
 | male-lora-05 | 61 | 9 | 1e-6 | 128 | 4.17 | Clean, expressive, safe margin |
 | male-lora-06 | 61 | 12 | 1e-6 | 128 | 3.99 | Very expressive but 50% garbled |
 | male-lora-07 | 61 | 14 | 1e-6 | 128 | 3.89 | Legible but overfit |
+
+Multilingual section (to go before the Troubleshooting section in the Training Guide wiki page):                                                                                                                                                                                                                                                                                                                                        
+   
+  ---                                                                                                                                                                                                                                                                                                                                                                                                                                     
+                                                                                      
+  ## Multilingual
+
+  LoRA adapters trained on single-language data carry that language's accent and pronunciation. An adapter trained on English samples will render German text with English pronunciation — the base model occasionally provides enough guidance for acceptable results, but it's inconsistent.
+
+  **Train a separate LoRA per language for each speaker.** This produces clean pronunciation without fighting the adapter's learned phonology.
