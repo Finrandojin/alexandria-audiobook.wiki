@@ -40,8 +40,9 @@ Click the generate button on any individual chunk to regenerate just that line. 
 
 - **Play** individual chunks by clicking the play button
 - **Play Sequence** — Plays all chunks in order with natural pauses:
-  - 500ms pause between different speakers
-  - 250ms pause between consecutive same-speaker segments
+  - Configurable pause between different speakers (default 500ms)
+  - Configurable pause between consecutive same-speaker segments (default 250ms)
+  - Both values can be adjusted in the Setup tab under **Speaker Change Pause** and **Same Speaker Pause**
 
 ## Merging
 

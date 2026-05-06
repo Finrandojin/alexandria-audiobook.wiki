@@ -128,6 +128,7 @@ The dataset generator form (name, description, sample rows) is saved to localSto
 | **LoRA Alpha** | 64 | 128 | Scaling factor. Effective strength = alpha / rank. 128/32 = 4x or 128/64 = 2x |
 | **Batch Size** | 1 | 1 | Samples per step. 1 is typical for 24GB cards |
 | **Gradient Accumulation** | 8 | 4 | Simulates larger batches without more VRAM |
+| **Language** | English | Match training data | Codec prefix token language. Must match your dataset's language |
 | **Max Audio Length** | 30s | 30s | Clips longer than this are skipped |
 
 ### What the Parameters Do
@@ -230,6 +231,14 @@ The multi-sentence samples are critical. Without them, the model only knows "sta
 - **Real recordings:** More natural, captures subtle vocal characteristics. Better if you have clean single-speaker recordings.
 - Both approaches produce usable LoRA voices. Synthetic data with emotional variety tends to produce more expressive results than neutral real recordings.
 
+## Multilingual Training
+
+LoRA adapters trained on single-language data carry that language's accent and pronunciation. An adapter trained on English samples will render German text with English pronunciation — the base model occasionally provides enough guidance for acceptable results, but it's inconsistent.
+
+**Train a separate LoRA per language for each speaker.** This produces clean pronunciation without fighting the adapter's learned phonology.
+
+When training non-English adapters, set the **Language** dropdown in the Training tab to match your training data's language (English, Chinese, Korean, Japanese, French, German, Italian, Portuguese, Russian, Spanish). This sets the codec prefix token used during training — a mismatch between training language and training data can cause the adapter to lose speaker identity at inference time.
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |
@@ -244,6 +253,7 @@ The multi-sentence samples are critical. Without them, the model only knows "sta
 | Short texts hang at max_new_tokens | Model never learned short-utterance EOS | Add short vocalizations to training data |
 | Initial audio glitch | Clone prompt alignment artifact | Minor — usually not present in full audiobook generation |
 | ref.wav mismatch | ref_text.txt doesn't match ref.wav content | Ensure ref_text.txt contains the exact transcript of ref.wav |
+| Non-English voice sounds wrong | Training language mismatch | Set Language dropdown to match training data language |
 
 ## Tested Configurations
 
@@ -265,13 +275,3 @@ Real training runs on Alexandria with results:
 | male-lora-05 | 61 | 9 | 1e-6 | 128 | 4.17 | Clean, expressive, safe margin |
 | male-lora-06 | 61 | 12 | 1e-6 | 128 | 3.99 | Very expressive but 50% garbled |
 | male-lora-07 | 61 | 14 | 1e-6 | 128 | 3.89 | Legible but overfit |
-
-Multilingual section (to go before the Troubleshooting section in the Training Guide wiki page):                                                                                                                                                                                                                                                                                                                                        
-   
-  ---                                                                                                                                                                                                                                                                                                                                                                                                                                     
-                                                                                      
-  ## Multilingual
-
-  LoRA adapters trained on single-language data carry that language's accent and pronunciation. An adapter trained on English samples will render German text with English pronunciation — the base model occasionally provides enough guidance for acceptable results, but it's inconsistent.
-
-  **Train a separate LoRA per language for each speaker.** This produces clean pronunciation without fighting the adapter's learned phonology.

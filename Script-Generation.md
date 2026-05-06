@@ -4,7 +4,7 @@ Alexandria uses an LLM to convert raw book text into a structured script with sp
 
 ## Pipeline
 
-1. **Upload** a text file (.txt or .md) in the Script tab
+1. **Upload** a book file (.txt, .md, or .epub) in the Script tab — EPUB files are automatically converted to plain text on upload
 2. **Generate Script** — The LLM processes the text in chunks, producing a JSON array
 3. **(Optional) Review Script** — A second LLM pass fixes common annotation errors
 4. **Parse Voices** — Extract unique speakers for voice configuration
