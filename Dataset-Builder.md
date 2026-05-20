@@ -30,7 +30,7 @@ Add rows to the sample table. Each row has:
 | Field | Description |
 |-------|-------------|
 | **Text** | The spoken content for this sample |
-| **Emotion** | Emotion/style direction appended to the voice description (e.g., "cheerful", "tense whisper", "barking orders") |
+| **Emotion** | Emotion/style direction appended to the voice description (e.g., "cheerful", "tense whisper", "barking orders"). This is a VoiceDesign generation prompt — it controls how the synthetic audio is produced, not a training label. If you're preparing real audio for ZIP upload instead, see [[Training Guide#Method 2: Upload Real Audio (ZIP)]]. |
 
 Tips for good training data:
 - Include a range of emotions (neutral, happy, angry, sad, tense, commanding)

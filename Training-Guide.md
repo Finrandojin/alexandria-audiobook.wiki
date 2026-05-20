@@ -92,6 +92,10 @@ dataset.zip
 - This provides the speaker embedding — a consistent reference improves voice stability
 - If no `ref_audio` field is provided, the system falls back to `ref.wav` in the dataset directory, then to the first training sample
 
+**No emotion field needed:** Unlike the Voice Designer and Dataset Builder workflows (Methods 1 & 3), the ZIP upload metadata.jsonl has no `emotion` field. Those methods use emotion text to direct the VoiceDesign model during *synthesis* — it's a generation prompt, not training metadata. With real audio, the emotion is already captured in the recordings themselves.
+
+However, **emotional variety in your recordings still matters.** If all your samples are neutral narration, the trained LoRA will sound flat and resist instruct-based emotion directions at inference time. Record samples across a range of deliveries (neutral, excited, angry, tense, gentle, etc.) — the model learns emotional range from the audio, not from text labels. See [[Training Guide#Emotional Range]] for guidance.
+
 ### Method 3: Dataset Builder (Interactive)
 
 The **Dataset Builder** tab provides an interactive workflow for creating training datasets with per-sample preview:
