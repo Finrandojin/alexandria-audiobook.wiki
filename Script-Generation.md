@@ -99,6 +99,8 @@ After generation, click **Review Script** for a second LLM pass that fixes commo
 4. **Over-split narrator entries** — Merges short consecutive narrator entries covering the same scene
 5. **Invalid instructs** — Corrects physical actions to vocal equivalents; preserves valid rich instructs
 
+**Contextual Review** — An alternative review mode that processes entries in overlapping windows, providing surrounding context to the LLM for better accuracy on speaker attribution and tone consistency. Uses a sliding window (default size 4) with overlap to maintain continuity across batches.
+
 Review prompts are customizable in `review_prompts.txt`.
 
 ## Prompt Customization

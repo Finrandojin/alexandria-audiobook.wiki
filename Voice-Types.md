@@ -14,6 +14,45 @@ Models are loaded on demand and cached. Only the model needed for the current vo
 
 ---
 
+## Persona Generation (Auto-Assign Voices)
+
+Instead of manually configuring each speaker, click **Generate Personas** in the Voices tab to auto-assign voices for all characters in one step.
+
+**How it works:**
+1. The LLM reads dialogue samples from the script for each speaker
+2. It generates a voice description (e.g., "A gruff middle-aged man with a deep, gravelly voice") and a sample text for each
+3. The VoiceDesign model synthesizes reference audio from each description
+4. Each speaker is assigned as a **Clone Voice** using the generated reference audio
+
+**Modes:**
+- **Standard** — All speakers processed in a single LLM call
+- **Advanced** — Toggle "Advanced" to control batch size (default 40). Speakers are processed in discovery batches, useful for scripts with large casts
+
+**Notes:**
+- Persona-generated voices are clone voices, so they have a consistent identity but a neutral tone — instruct directions are not followed
+- For more expressive voices, use persona generation as a starting point, then switch key characters to LoRA or Custom voice types
+- The generated reference audio is saved in `designed_voices/` and can be reused
+
+---
+
+## Speaker Aliases
+
+Each voice card has an "Alias of" dropdown that maps one speaker to another's voice configuration.
+
+**Use cases:**
+- Character name variants: "DR. SMITH" → "SMITH"
+- Age variants: "YOUNG ELENA" → "ELENA"
+- Titles: "KING MARCUS" → "MARCUS"
+- Reducing the number of voices to configure in scripts with many speaker variants
+
+**How it works:**
+- During audio generation, aliased speakers resolve to the target speaker's voice config
+- Aliases resolve transitively: if A → B → C, speaker A uses C's voice
+- Cycle detection prevents infinite loops (A → B → A logs a warning and stops)
+- The alias is set per-speaker in `voice_config.json` via the `alias_of` field
+
+---
+
 ## Custom Voice
 
 **Model:** CustomVoice

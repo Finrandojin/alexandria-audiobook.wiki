@@ -86,6 +86,7 @@ curl -X POST http://127.0.0.1:4200/api/save_voice_config \
 | `adapter_id` | LoRA | Adapter identifier |
 | `adapter_path` | LoRA | Path to adapter directory |
 | `description` | Design | Base voice description |
+| `alias_of` | Any | Map this speaker to another speaker's voice config |
 
 ## Chunk Management
 
@@ -131,6 +132,39 @@ curl -X POST http://127.0.0.1:4200/api/scripts/load \
   -H "Content-Type: application/json" \
   -d '{"name": "my-novel"}'
 ```
+
+## Persona Generation
+
+```bash
+# Generate personas (LLM analyzes script + VoiceDesign creates voices)
+curl -X POST http://127.0.0.1:4200/api/generate_personas
+
+# Advanced mode with custom batch size
+curl -X POST http://127.0.0.1:4200/api/generate_personas \
+  -H "Content-Type: application/json" \
+  -d '{"advanced": true, "batch_size": 40}'
+
+# Check persona generation status
+curl http://127.0.0.1:4200/api/status/persona
+
+# Cancel persona generation
+curl -X POST http://127.0.0.1:4200/api/cancel_persona
+```
+
+### Voice Config with Aliases
+
+Aliases are set via the `alias_of` field in voice config:
+
+```bash
+curl -X POST http://127.0.0.1:4200/api/save_voice_config \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ELENA": {"type": "clone", "ref_audio": "designed_voices/previews/preview_123.wav", "ref_text": "Hello there."},
+    "YOUNG ELENA": {"type": "clone", "alias_of": "ELENA"}
+  }'
+```
+
+During generation, "YOUNG ELENA" resolves to "ELENA" and uses her voice config.
 
 ## Voice Designer
 
